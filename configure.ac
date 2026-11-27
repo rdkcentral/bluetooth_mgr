@@ -152,6 +152,11 @@ PKG_CHECK_MODULES([GLIB], [glib-2.0 >= 2.24.0])
 PKG_CHECK_MODULES([GTHREAD], [gthread-2.0 >= 2.24.0])
 PKG_CHECK_MODULES([LIBCJSON], [libcjson >= 1.0])
 
+# Check for either Thunder or WPEFramework based client libraries. 
+PKG_CHECK_MODULES([POWERCONTROLLER], [ThunderPowerController], [],
+  [PKG_CHECK_MODULES([POWERCONTROLLER], [WPEFrameworkPowerController], [],
+    [AC_MSG_ERROR([Neither power-controller pkg-config module was found])])])
+
 # GStreamer version. Use 1.0 Only
 AC_ARG_ENABLE(gstreamer1,
               AS_HELP_STRING([--enable-gstreamer1],
