@@ -3111,6 +3111,8 @@ btrMgr_StartAudioStreamingOut (
 
 
     if (!listOfPDevices.numberOfDevices) {
+        BTRMGRLOG_INFO ("[RDKEMW-25920][MGR-P01] stream-out-empty adapter=%u device=%llu numberOfDevices=%d cachedPaired=%u\n",
+                        (unsigned int)aui8AdapterIdx, (unsigned long long)ahBTRMgrDevHdl, listOfPDevices.numberOfDevices, (unsigned int)gListOfPairedDevices.m_numOfDevices);
         BTRMGRLOG_ERROR ("No device is paired yet; Will not be able to play at this moment\n");
         ghBTRMgrDevHdlStreamStartUp = 0;
         return eBTRMgrFailure;
@@ -3948,6 +3950,8 @@ BTRMGR_Init (
     MEMSET_S(&gstBTRMgrStreamingInfo, sizeof(gstBTRMgrStreamingInfo), 0, sizeof(gstBTRMgrStreamingInfo));
 #endif
     MEMSET_S(&gListOfPairedDevices, sizeof(gListOfPairedDevices), 0, sizeof(gListOfPairedDevices));
+    BTRMGRLOG_INFO ("[RDKEMW-25920][MGR-P02] init/reset cachedPaired=%u\n",
+                    (unsigned int)gListOfPairedDevices.m_numOfDevices);
     MEMSET_S(&gstBtrCoreDevMediaInfo, sizeof(gstBtrCoreDevMediaInfo), 0, sizeof(gstBtrCoreDevMediaInfo));
     //gIsDiscoveryInProgress = 0;
 
@@ -5468,12 +5472,16 @@ BTRMGR_GetPairedDevices (
 
 
     lenBtrCoreRet = BTRCore_GetListOfPairedDevices(ghBTRCoreHdl, &lstBtrCoreListOfPDevices);
+    BTRMGRLOG_INFO ("[RDKEMW-25920][MGR-P03] core-query adapter=%u result=%d numberOfDevices=%d\n",
+                    (unsigned int)aui8AdapterIdx, lenBtrCoreRet, lstBtrCoreListOfPDevices.numberOfDevices);
     if (lenBtrCoreRet != enBTRCoreSuccess) {
         BTRMGRLOG_ERROR ("Failed to get list of paired devices\n");
         lenBtrMgrResult = BTRMGR_RESULT_GENERIC_FAILURE;
     }
     else {
         pPairedDevices->m_numOfDevices = 0;
+        BTRMGRLOG_INFO ("[RDKEMW-25920][MGR-P04] output-reset adapter=%u list=%p m_numOfDevices=%u\n",
+                        (unsigned int)aui8AdapterIdx, (void*)pPairedDevices, (unsigned int)pPairedDevices->m_numOfDevices);
         for (i = 0; i < BTRMGR_DEVICE_COUNT_MAX; i++) {
             MEMSET_S(&pPairedDevices->m_deviceProperty[i], sizeof(BTRMGR_PairedDevices_t), 0, sizeof(BTRMGR_PairedDevices_t));     /* Reset the values to 0 */
         }
@@ -5483,6 +5491,8 @@ BTRMGR_GetPairedDevices (
 
             pPairedDevices->m_numOfDevices = (lstBtrCoreListOfPDevices.numberOfDevices < BTRMGR_DEVICE_COUNT_MAX) ? 
                                                 lstBtrCoreListOfPDevices.numberOfDevices : BTRMGR_DEVICE_COUNT_MAX;
+            BTRMGRLOG_INFO ("[RDKEMW-25920][MGR-P05] output-populate adapter=%u list=%p corePaired=%d m_numOfDevices=%u\n",
+                            (unsigned int)aui8AdapterIdx, (void*)pPairedDevices, lstBtrCoreListOfPDevices.numberOfDevices, (unsigned int)pPairedDevices->m_numOfDevices);
 
             for (i = 0; i < pPairedDevices->m_numOfDevices; i++) {
                 lpstBtrMgrPDevice = &pPairedDevices->m_deviceProperty[i];
@@ -6654,6 +6664,8 @@ BTRMGR_StartAudioStreamingIn (
     }
 
     if (!listOfPDevices.numberOfDevices) {
+        BTRMGRLOG_INFO ("[RDKEMW-25920][MGR-P06] stream-in-empty adapter=%u device=%llu numberOfDevices=%d cachedPaired=%u\n",
+                        (unsigned int)aui8AdapterIdx, (unsigned long long)ahBTRMgrDevHdl, listOfPDevices.numberOfDevices, (unsigned int)gListOfPairedDevices.m_numOfDevices);
         BTRMGRLOG_ERROR ("No device is paired yet; Will not be able to play at this moment\n");
         return BTRMGR_RESULT_GENERIC_FAILURE;
     }
