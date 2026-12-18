@@ -1,4 +1,4 @@
-name: L1 Unit Test
+name: L1-tests
 on:
   push:
     branches: [ main, develop]
@@ -7,7 +7,7 @@ on:
     branches: [ main, develop ]
     
 jobs:
-  L1Tests:
+  L1-tests:
 
     runs-on: ubuntu-22.04
 

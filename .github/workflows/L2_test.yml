@@ -1,4 +1,4 @@
-name: L2 Unit Test
+name: L2-tests
 on:
   push:
     branches: [ main, develop]
@@ -7,7 +7,7 @@ on:
     branches: [ main, develop ]
     
 jobs:
-  L2Tests:
+  L2-tests:
     runs-on: ubuntu-22.04
     steps:
     - name: Check out code
